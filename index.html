@@ -1,36 +1,344 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Согласие на обработку персональных данных</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-body{margin:0;font-family:Montserrat,sans-serif;color:#21142f;
-background:
-radial-gradient(ellipse at 18% 12%, rgba(128,82,226,.24), transparent 34%),
-radial-gradient(ellipse at 82% 10%, rgba(177,111,236,.18), transparent 38%),
-linear-gradient(145deg,#fffaff,#f6efff 30%,#eadfff 58%,#fffafd);}
-.wrap{max-width:1000px;margin:auto;padding:30px 20px 60px}
-.hero,.content{background:rgba(255,255,255,.66);backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.8);
-border-radius:34px;box-shadow:0 24px 70px rgba(58,25,109,.10)}
-.hero{padding:50px;margin-bottom:24px}
-.content{padding:40px}
-h1{font-size:52px;line-height:1.05;letter-spacing:-.05em}
-p,li{line-height:1.8;color:#443352}
-.back{display:inline-block;padding:12px 18px;border-radius:999px;text-decoration:none;
-background:rgba(255,255,255,.7);border:1px solid rgba(76,38,128,.15);margin-bottom:20px;color:#3d176e;font-weight:700}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СОГЛАСИЕ — на обработку персональных данных</title>
+  <meta name="description" content="СОГЛАСИЕ на обработку персональных данных. Редакция от 29 июня 2026 г.. Засыпко Диана Игоревна.">
+  <style>
+    :root {
+      --bg-1: #f3ecff;
+      --bg-2: #eee4ff;
+      --card: rgba(255,255,255,0.88);
+      --card-solid: #ffffff;
+      --text: #2e2540;
+      --muted: #6d5b86;
+      --accent: #8d65c5;
+      --accent-dark: #62419a;
+      --accent-soft: #dfd0fa;
+      --line: rgba(130, 96, 180, 0.20);
+      --shadow: 0 24px 70px rgba(88, 55, 135, 0.16);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.68;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(196, 168, 242, 0.52), transparent 34rem),
+        radial-gradient(circle at 90% 12%, rgba(255, 255, 255, 0.78), transparent 28rem),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(98, 65, 154, 0.35);
+      word-break: break-word;
+    }
+
+    a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 42px 0 56px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, rgba(255,255,255,0.96), rgba(250,247,255,0.84));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(28px, 5vw, 58px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -90px -130px auto;
+      width: 310px;
+      height: 310px;
+      border-radius: 50%;
+      background: rgba(189, 158, 239, 0.34);
+      filter: blur(4px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 850px;
+      font-size: clamp(32px, 5vw, 58px);
+      line-height: 1.06;
+      letter-spacing: -0.045em;
+      color: #251a39;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      font-size: clamp(20px, 2.4vw, 30px);
+      line-height: 1.25;
+      color: var(--accent-dark);
+      font-weight: 650;
+    }
+
+    .edition {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      color: #fff;
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(98, 65, 154, 0.22);
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--accent-dark);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      color: #fff;
+    }
+
+    .button.secondary:hover {
+      color: var(--accent-dark);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 20px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 50px rgba(88, 55, 135, 0.10);
+      backdrop-filter: blur(10px);
+    }
+
+    .toc-title {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .toc a {
+      display: block;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(130, 96, 180, 0.14);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .document {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(24px, 4vw, 52px);
+    }
+
+    .intro-card {
+      padding: 22px;
+      margin-bottom: 30px;
+      background: linear-gradient(145deg, rgba(236,227,255,0.92), rgba(255,255,255,0.82));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    h2 {
+      margin: 38px 0 14px;
+      padding-top: 10px;
+      font-size: clamp(22px, 2.5vw, 30px);
+      line-height: 1.22;
+      color: #39215f;
+      letter-spacing: -0.02em;
+    }
+
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin: 0 0 14px;
+      font-size: 17px;
+    }
+
+    .clause {
+      padding: 12px 0 12px 16px;
+      border-left: 3px solid rgba(141, 101, 197, 0.28);
+    }
+
+    .contact-line {
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.66);
+      border: 1px solid rgba(130, 96, 180, 0.16);
+      font-weight: 650;
+    }
+
+    .platforms {
+      font-weight: 400;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .toc {
+        position: static;
+      }
+
+      .page {
+        width: min(100% - 20px, 1120px);
+        padding-top: 16px;
+      }
+
+      .hero, .document {
+        border-radius: 22px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero, .document, .toc, .intro-card {
+        box-shadow: none;
+        background: #fff;
+      }
+
+      .actions, .toc {
+        display: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      a {
+        color: #000;
+        border-bottom: none;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<a class="back" href="index_luxury_v9.html">← Вернуться к тесту</a>
-<div class="hero">
-<h1>Согласие на обработку персональных данных</h1>
-</div>
-<div class="content">
-<p>Настоящим, оставляя заявку на сайте https://vk.com/diana.astropsiholog, https://www.instagram.com/astrolog.diana/?hl=ru, https://t.me/natal_astrolog, @astro_sekretik_bot, (далее – Сайт), действуя свободно, соей волей и в своем интересе, а также подтверждая свою дееспособность, даю свое согласие Гражданке ПМР Засыпко Диане Игоревне (далее – Оператор), на обработку своих персональных данных в соответствии с Политикой обработки персональных данных, размещенных в сети Интернет по адресу: https://disk.yandex.ru/i/7sDwwKAz886uLg, на следующих условиях:</p><p>Обработка персональных данных осуществляется Оператором с использованием средств автоматизации.</p><p>Согласие дается на обработку следующих моих персональных данных (не являющихся специальными или биометрическими):</p><p>имя, фамилия, отчество</p><p>дата рождения</p><p>номер контактных телефонов</p><p>адреса электронной почты</p><p>место рождения</p><p>адрес места жительства</p><p>файлы cookies</p><p>Цель обработки персональных данных:</p><p>обработка моих запросов Оператору с целью получения информации об услугах Оператора</p><p>заключение и исполнение гражданско-правовых договоров.</p><p>Основанием для обработки персональных данных является Закон ПМР от 16.04.2010 №53-З-IV «О персональных данных», настоящее согласие на обработку персональных данных, Политика обработки персональных данных Оператора.</p><p>В ходе обработки оператором персональных данных Оператором будут совершены следующие действия: сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, блокирование, удаление, уничтожение.</p><p>Я уведомлен о то, что настоящее Согласие может быть отозвано мной путем направления письменного заявления на электронную почту Оператора diana.astropsiholog@yandex.com</p><p>Настоящее согласие действует до достижения целей обработки персональных данных или в течение срока хранения персональных данных в соответствии с законодательством ПМР.</p>
-</div>
-</div>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">Документ для публикации</div>
+      <h1>СОГЛАСИЕ</h1>
+      <p class="subtitle">на обработку персональных данных</p>
+      <p class="edition">Редакция от 29 июня 2026 г.</p>
+      <div class="actions">
+        <button class="button" onclick="window.print()">Распечатать / сохранить PDF</button>
+        <a class="button secondary" href="#document">Перейти к тексту</a>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="toc" aria-label="Оглавление">
+        <p class="toc-title">Оглавление</p>
+        <a href="#section-1">1. Персональные данные, на обработку которых дается согласие</a>
+<a href="#section-2">2. Цели обработки персональных данных</a>
+<a href="#section-3">3. Действия с персональными данными</a>
+<a href="#section-4">4. Передача данных третьим лицам</a>
+<a href="#section-5">5. Рассылки</a>
+<a href="#section-6">6. Срок действия согласия и отзыв согласия</a>
+<a href="#section-7">7. Подтверждения субъекта персональных данных</a>
+<a href="#section-8">8. Контакты Оператора</a>
+      </nav>
+
+      <article class="document" id="document">
+        <section class="intro-card"><p>Настоящим, оставляя заявку, заполняя форму, направляя сообщение, регистрируясь, оплачивая продукт, переходя к материалам, вступая в чат, канал, бот, клуб, подписываясь на рассылку или иным образом взаимодействуя с Засыпко Дианой Игоревной, я свободно, своей волей и в своем интересе даю согласие Засыпко Диане Игоревне, именуемой далее «Оператор», на обработку моих персональных данных на условиях, изложенных ниже.</p><p>Согласие действует при взаимодействии через сайты, страницы, сообщества, чаты, каналы, боты и платформы Исполнителя, включая, но не ограничиваясь: <a href="https://lcvr.net/82VU" target="_blank" rel="noopener noreferrer">https://lcvr.net/82VU</a>; <a href="https://www.instagram.com/diana_astropsiholog" target="_blank" rel="noopener noreferrer">https://www.instagram.com/diana_astropsiholog</a>; <a href="https://vk.com/diana.astropsiholog" target="_blank" rel="noopener noreferrer">https://vk.com/diana.astropsiholog</a>; <a href="https://vk.com/natal_astrolog" target="_blank" rel="noopener noreferrer">https://vk.com/natal_astrolog</a>; <a href="https://vk.me/join/Edm0doFX47qtDRTwrWiVVgtQno39LGxKP5o=" target="_blank" rel="noopener noreferrer">https://vk.me/join/Edm0doFX47qtDRTwrWiVVgtQno39LGxKP5o=</a>; <a href="https://vk.com/natal_astrolog?w=donut_payment-235889829&amp;levelId=2747" target="_blank" rel="noopener noreferrer">https://vk.com/natal_astrolog?w=donut_payment-235889829&amp;levelId=2747</a>; <a href="https://vk.me/join/3Qwz83NieqDthE88MyHT4RbhEgujHHUWm0A=" target="_blank" rel="noopener noreferrer">https://vk.me/join/3Qwz83NieqDthE88MyHT4RbhEgujHHUWm0A=</a>; <a href="https://t.me/+GgdU5jqMkNM5NDMy" target="_blank" rel="noopener noreferrer">https://t.me/+GgdU5jqMkNM5NDMy</a>; <a href="https://t.me/natal_astrolog" target="_blank" rel="noopener noreferrer">https://t.me/natal_astrolog</a>; <a href="https://diana-astropsiholog.systeme.io/school/course/natal_astrolog" target="_blank" rel="noopener noreferrer">https://diana-astropsiholog.systeme.io/school/course/natal_astrolog</a>; <a href="https://t.me/+9S9vQRgOgf8yMTRi" target="_blank" rel="noopener noreferrer">https://t.me/+9S9vQRgOgf8yMTRi</a>; <a href="https://t.me/+QckdGcDAurw4YWRi" target="_blank" rel="noopener noreferrer">https://t.me/+QckdGcDAurw4YWRi</a>; <a href="https://t.me/Astrobudniclub_bot" target="_blank" rel="noopener noreferrer">https://t.me/Astrobudniclub_bot</a>; <a href="https://t.me/astro_sekretik_bot" target="_blank" rel="noopener noreferrer">https://t.me/astro_sekretik_bot</a>; <a href="https://t.me/diana_astropsiholog" target="_blank" rel="noopener noreferrer">https://t.me/diana_astropsiholog</a>; <a href="https://astropsihologdiana.systeme.io/school/course/astrobudni" target="_blank" rel="noopener noreferrer">https://astropsihologdiana.systeme.io/school/course/astrobudni</a>.</p></section><h2 id="section-1">1. Персональные данные, на обработку которых дается согласие</h2><p class="clause">1.1. Я даю согласие на обработку следующих персональных данных: имя, фамилия, отчество; номер телефона; адрес электронной почты; Telegram-никнейм; идентификаторы и ссылки на аккаунты в социальных сетях; сведения о выбранном продукте; данные об оплате; сообщения и обращения.</p><p class="clause">1.2. Если это необходимо для выбранной информационно-консультационной услуги, я также даю согласие на обработку даты рождения, времени рождения, места рождения и иных данных, которые я добровольно предоставляю Оператору для подготовки консультации, разбора, подбора материалов или ответа на запрос.</p><p class="clause">1.3. При использовании сайтов, форм, ботов, платёжных сервисов и платформ я даю согласие на обработку технических данных, которые могут собираться такими сервисами: IP-адрес, файлы cookie, данные браузера, устройства, дата и время посещения, источник перехода и действия на странице.</p><p class="clause">1.4. Если я приобретаю товар с доставкой, я даю согласие на обработку данных, необходимых для доставки: имя получателя, номер телефона, адрес или пункт получения, сведения о доставке.</p><h2 id="section-2">2. Цели обработки персональных данных</h2><p class="clause">2.1. Согласие дается на обработку персональных данных в следующих целях:</p><p class="clause">2.1.1. обработка заявок, обращений, вопросов и сообщений;</p><p class="clause">2.1.2. связь со мной по вопросам продуктов, материалов, оплаты, доступа, консультаций, клуба, чатов, каналов, ботов и рассылок;</p><p class="clause">2.1.3. заключение и исполнение гражданско-правовых договоров;</p><p class="clause">2.1.4. оказание информационно-консультационных услуг;</p><p class="clause">2.1.5. подготовка консультаций, текстовых ответов, PDF-разборов, аудиоразборов, подбора камней, материалов и иных индивидуальных результатов;</p><p class="clause">2.1.6. предоставление доступа к бесплатному авторскому проекту «Натальная астрология с нуля», закрытому клубу по подписке «АстроБудни», чатам, каналам, ботам, материалам и иным продуктам Оператора;</p><p class="clause">2.1.7. прием и учет оплаты, подтверждение платежей, работа с банками, платёжными сервисами, ботами и платформами;</p><p class="clause">2.1.8. направление информационных, сервисных, технических, рекламных и иных сообщений, уведомлений и рассылок;</p><p class="clause">2.1.9. предоставление технической поддержки, восстановление доступа, рассмотрение вопросов и претензий;</p><p class="clause">2.1.10. доставка товаров, если я приобретаю товар;</p><p class="clause">2.1.11. ведение внутреннего учета, аналитики, улучшение материалов, продуктов, страниц, ботов и качества взаимодействия;</p><p class="clause">2.1.12. исполнение требований законодательства и защита прав и законных интересов Оператора.</p><h2 id="section-3">3. Действия с персональными данными</h2><p class="clause">3.1. Я даю согласие на совершение следующих действий с персональными данными: сбор, запись, систематизация, накопление, хранение, уточнение, обновление, изменение, извлечение, использование, передача, предоставление доступа, обезличивание, блокирование, удаление и уничтожение.</p><p class="clause">3.2. Обработка может осуществляться с использованием средств автоматизации и без использования таких средств.</p><h2 id="section-4">4. Передача данных третьим лицам</h2><p class="clause">4.1. Я согласен/согласна с тем, что Оператор вправе передавать мои персональные данные или предоставлять доступ к ним третьим лицам в объеме, необходимом для достижения указанных целей.</p><p class="clause">4.2. К таким лицам и сервисам могут относиться: банки, платёжные системы и сервисы оплаты, включая ЮMoney; Telegram; VK; Instagram / Meta; Systeme.io; сервисы рассылок; сервисы хранения файлов; сервисы аналитики; CRM-системы; боты; службы доставки; технические подрядчики и иные сервисы, необходимые для оказания услуг, предоставления доступа, отправки уведомлений, приема оплаты и доставки товаров.</p><p class="clause">4.3. Я понимаю, что некоторые сервисы могут находиться или обрабатывать данные за пределами Приднестровской Молдавской Республики, и соглашаюсь с возможной передачей данных в объеме, необходимом для работы выбранного сервиса.</p><h2 id="section-5">5. Рассылки</h2><p class="clause">5.1. Я соглашаюсь на получение информационных, сервисных, технических, рекламных и иных сообщений по электронной почте, в Telegram, VK, Instagram, через боты, чаты, каналы и иные средства связи.</p><p class="clause">5.2. Я могу отказаться от рассылок через автоматическую ссылку или функцию отказа, если она предусмотрена сервисом, либо направив обращение Оператору.</p><p class="clause">5.3. Для отказа от рассылки я могу написать на электронную почту <a href="mailto:diana.astropsiholog@yandex.com">diana.astropsiholog@yandex.com</a> или в личные сообщения Оператора и указать данные, позволяющие найти подписку: имя, email, Telegram-никнейм, номер телефона или иной идентификатор.</p><p class="clause">5.4. Отказ от рекламной рассылки не препятствует получению технических и сервисных сообщений, связанных с исполнением договора, оплатой, доступом, безопасностью, изменениями условий, работой клуба, чата, бота или выбранного продукта.</p><h2 id="section-6">6. Срок действия согласия и отзыв согласия</h2><p class="clause">6.1. Настоящее согласие действует до достижения целей обработки персональных данных, до отзыва согласия или в течение срока хранения персональных данных, установленного законодательством, договором, правилами платёжных систем или необходимостью защиты прав Оператора.</p><p class="clause">6.2. Я могу отозвать согласие путем направления обращения на электронную почту <a href="mailto:diana.astropsiholog@yandex.com">diana.astropsiholog@yandex.com</a> или в личные сообщения Оператора.</p><p class="clause">6.3. В обращении необходимо указать данные, позволяющие идентифицировать меня и мой запрос: имя, email, Telegram-никнейм, номер телефона или иной идентификатор.</p><p class="clause">6.4. Я понимаю, что отзыв согласия может повлечь невозможность дальнейшего оказания услуг, предоставления доступа, участия в клубе, чатах, ботах, получения материалов, рассылок или выполнения иных действий, для которых персональные данные необходимы.</p><h2 id="section-7">7. Подтверждения субъекта персональных данных</h2><p class="clause">7.1. Я подтверждаю, что действую свободно, своей волей и в своем интересе.</p><p class="clause">7.2. Я подтверждаю, что предоставляю достоверные персональные данные и обязуюсь при необходимости обновлять их.</p><p class="clause">7.3. Я подтверждаю, что ознакомлен/ознакомлена с Политикой в отношении обработки персональных данных Оператора.</p><p class="clause">7.4. Я понимаю, что Оператор не запрашивает избыточные данные, специальные категории персональных данных или биометрические персональные данные, если они не требуются законом или не предоставляются мной добровольно сверх необходимого объема.</p><h2 id="section-8">8. Контакты Оператора</h2><p class="contact-line">Оператор: Засыпко Диана Игоревна</p><p class="contact-line">Электронная почта для обращений по вопросам персональных данных: <a href="mailto:diana.astropsiholog@yandex.com">diana.astropsiholog@yandex.com</a></p><p class="contact-line platforms">Актуальные страницы и платформы Оператора: <a href="https://lcvr.net/82VU" target="_blank" rel="noopener noreferrer">https://lcvr.net/82VU</a>; <a href="https://www.instagram.com/diana_astropsiholog" target="_blank" rel="noopener noreferrer">https://www.instagram.com/diana_astropsiholog</a>; <a href="https://vk.com/diana.astropsiholog" target="_blank" rel="noopener noreferrer">https://vk.com/diana.astropsiholog</a>; <a href="https://vk.com/natal_astrolog" target="_blank" rel="noopener noreferrer">https://vk.com/natal_astrolog</a>; <a href="https://vk.me/join/Edm0doFX47qtDRTwrWiVVgtQno39LGxKP5o=" target="_blank" rel="noopener noreferrer">https://vk.me/join/Edm0doFX47qtDRTwrWiVVgtQno39LGxKP5o=</a>; <a href="https://vk.com/natal_astrolog?w=donut_payment-235889829&amp;levelId=2747" target="_blank" rel="noopener noreferrer">https://vk.com/natal_astrolog?w=donut_payment-235889829&amp;levelId=2747</a>; <a href="https://vk.me/join/3Qwz83NieqDthE88MyHT4RbhEgujHHUWm0A=" target="_blank" rel="noopener noreferrer">https://vk.me/join/3Qwz83NieqDthE88MyHT4RbhEgujHHUWm0A=</a>; <a href="https://t.me/+GgdU5jqMkNM5NDMy" target="_blank" rel="noopener noreferrer">https://t.me/+GgdU5jqMkNM5NDMy</a>; <a href="https://t.me/natal_astrolog" target="_blank" rel="noopener noreferrer">https://t.me/natal_astrolog</a>; <a href="https://diana-astropsiholog.systeme.io/school/course/natal_astrolog" target="_blank" rel="noopener noreferrer">https://diana-astropsiholog.systeme.io/school/course/natal_astrolog</a>; <a href="https://t.me/+9S9vQRgOgf8yMTRi" target="_blank" rel="noopener noreferrer">https://t.me/+9S9vQRgOgf8yMTRi</a>; <a href="https://t.me/+QckdGcDAurw4YWRi" target="_blank" rel="noopener noreferrer">https://t.me/+QckdGcDAurw4YWRi</a>; <a href="https://t.me/Astrobudniclub_bot" target="_blank" rel="noopener noreferrer">https://t.me/Astrobudniclub_bot</a>; <a href="https://t.me/astro_sekretik_bot" target="_blank" rel="noopener noreferrer">https://t.me/astro_sekretik_bot</a>; <a href="https://t.me/diana_astropsiholog" target="_blank" rel="noopener noreferrer">https://t.me/diana_astropsiholog</a>; <a href="https://astropsihologdiana.systeme.io/school/course/astrobudni" target="_blank" rel="noopener noreferrer">https://astropsihologdiana.systeme.io/school/course/astrobudni</a></p>
+      </article>
+    </div>
+
+    <p class="footer">Согласие на обработку персональных данных — Засыпко Диана Игоревна</p>
+  </main>
 </body>
 </html>
